@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure and build (Release)
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Run CTest (Release)
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Configure and build (ThreadSanitizer)
+        run: |
+          cmake -S . -B build_tsan -G Ninja -DENABLE_TSAN=ON
+          cmake --build build_tsan
+
+      - name: Run CTest (ThreadSanitizer)
+        run: ctest --test-dir build_tsan --output-on-failure

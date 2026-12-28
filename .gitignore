@@ -1,0 +1,9 @@
+build/
+build_*/
+*.o
+*.obj
+*.exe
+*.out
+.vscode/
+.cache/
+compile_commands.json
